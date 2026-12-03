@@ -2,7 +2,7 @@
 @section('content')
 <div class="container py-4">
   <div class="d-flex justify-content-between align-items-center mb-4">
-    <h3 class="fw-bold text-white m-0">Products <span class="text-danger">PT XIN LIANG</span> <small class="text-secondary fs-6">({{ count($products) }} Data)</small></h3>
+    <h3 class="fw-bold text-white m-0">Products <span class="text-danger">PT XIN LIANG INDONESIA</span> <small class="text-secondary fs-6">({{ count($products) }} Data)</small></h3>
     <span class="badge bg-dark border border-secondary"><i class="bi bi-database"></i> Table: products</span>
   </div>
 

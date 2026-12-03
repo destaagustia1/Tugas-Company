@@ -8,6 +8,9 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             ProductSeeder::class,
+            CompanyProfileSeeder::class,
+            ArticleSeeder::class,
+            GallerySeeder::class,
         ]);
     }
 }

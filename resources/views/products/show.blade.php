@@ -1,22 +1,25 @@
 @extends('layouts.app')
 @section('content')
-<div class="container py-4" style="max-width:800px">
-  <a href="/products" class="small text-secondary text-decoration-none">← Back</a>
-  <div class="row g-4 mt-2">
-    <div class="col-md-5">
-      <div class="rounded-3 overflow-hidden" style="height:260px; background:#1e1e1e; border:1px solid #2a2a2a">
-        <img src="{{ asset('images/' . $product->image . '.jpg') }}" 
-             onerror="this.onerror=null; this.src='https://placehold.co/400x400/1e1e1e/FFF?text={{ $product->title }}';"
-             style="width:100%; height:100%; object-fit:cover;">
-      </div>
-    </div>
-    <div class="col-md-7">
-      <span class="badge bg-danger mb-2">{{ $product->status }}</span>
-      <h4 class="fw-bold">{{ $product->title }}</h4>
-      <p class="small text-secondary">{{ $product->description }}</p>
-      <div class="card p-3 mt-3">
-        <small class="text-secondary">Teknologi: <b class="text-white">{{ $product->teknologi }}</b></small><br>
-        <small class="text-secondary">Material: <b class="text-white">{{ $product->material }}</b></small>
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card" style="background:#151515; border:1px solid #222">
+        <img src="{{ asset('images/' . $product->image . '.jpg') }}" onerror="this.onerror=null; this.src='https://placehold.co/800x400/1e1e1e/FFF?text={{ $product->title }}';" style="height:350px; object-fit:cover;">
+        <div class="card-body">
+          <span class="badge bg-danger">{{ $product->status }}</span>
+          <h4 class="fw-bold text-white mt-2">{{ $product->title }}</h4>
+          <p style="color:#aaa;">{{ $product->description }}</p>
+          <div class="d-flex gap-2">
+            @auth
+              <a href="{{ route('products.edit', $product->id) }}" class="btn btn-outline-warning btn-sm">Edit</a>
+              <form action="{{ route('products.destroy', $product->id) }}" method="POST" onsubmit="return confirm('Yakin hapus?')">
+                @csrf @method('DELETE')
+                <button class="btn btn-outline-secondary btn-sm">Hapus</button>
+              </form>
+            @endauth
+            <a href="{{ route('products.index') }}" class="btn btn-outline-secondary btn-sm">Kembali</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
